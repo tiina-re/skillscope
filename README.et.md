@@ -1,4 +1,4 @@
-[🇬🇧 English](README.md) · 🇪🇪 Eesti keeles
+[English](README.md) · Eesti keeles
 
 # SkillScope
 
