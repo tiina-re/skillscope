@@ -2,6 +2,11 @@
 
 Testide loomise ja läbimise platvorm kompetentside hindamiseks: Spring Boot backend + Vue 3 frontend + PostgreSQL andmebaas.
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/dashboard-light.png">
+  <img alt="Töölaud" src="docs/screenshots/dashboard.png">
+</picture>
+
 ## Projekti taust
 
 Projekt sai alguse Vali-IT kursuse ühisprojektina, mille tegime tiimiga koos ([magicflute21/testi-platvorm](https://github.com/magicflute21/testi-platvorm)).
@@ -34,6 +39,45 @@ See repo on minu isiklik jätk, kus arendan projekti edasi. Tiimi hilisemad muud
 - AI küsimuste chat on ainult ADMIN-ile ja HALDUR-ile (nii backendis kui frontendi router'is)
 - testi looja ID võetakse sessioonist, mitte päringust
 - kasutajate haldus: rolli muudab ja kustutab ainult ADMIN, ADMIN ei saa iseennast kustutada ega enda rolli muuta
+
+## Eelvaade
+
+**AI küsimuste abiline** – kirjeldad soovitud küsimusi, AI koostab need koos vastusevariantidega
+
+![AI genereerib küsimused](docs/screenshots/ai-generating-question.png)
+
+**Küsimuste pank** – AI küsimused ootavad enne kasutamist inimese ülevaatust
+
+![AI küsimus küsimuste pangas](docs/screenshots/ai-question-in-bank.png)
+
+**Ülevaatus** – haldur hindab küsimust, annab tagasiside ning kinnitab või lükkab tagasi
+
+![AI küsimuse ülevaatus](docs/screenshots/ai-review-question.png)
+
+**Testi loomine** – kompetents, tase, läbimise protsent, taimer ja küsimused
+
+![Loo uus test](docs/screenshots/new-test.png)
+
+**Testi tulemus** – kasutaja näeb kohe punkte, vastatud küsimusi ja kulunud aega
+
+![Testi tulemus](docs/screenshots/test-passed.png)
+
+<details>
+<summary><b>Testi läbimine</b> (3 pilti)</summary>
+
+**Minu testid** – kasutajale määratud testid
+
+![Minu testid](docs/screenshots/my-tests.png)
+
+**Testi alustamine** – kirjeldus, tase ja taimer
+
+![Testi alustamine](docs/screenshots/start-test.png)
+
+**Küsimusele vastamine** – mitme õige vastusega küsimus
+
+![Küsimusele vastamine](docs/screenshots/test-question-multiple.png)
+
+</details>
 
 ## Tehnoloogiad
 | Backend | Java 21, Spring Boot 4, Spring Data JPA, MapStruct, Spring AI (Gemini) |
