@@ -1,115 +1,120 @@
+🇬🇧 English · [🇪🇪 Eesti keeles](README.et.md)
+
 # SkillScope
 
-Testide loomise ja läbimise platvorm kompetentside hindamiseks: Spring Boot backend + Vue 3 frontend + PostgreSQL andmebaas.
+A platform for creating and taking tests to assess competences: Spring Boot backend + Vue 3 frontend + PostgreSQL database.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/dashboard-light.png">
-  <img alt="Töölaud" src="docs/screenshots/dashboard.png">
+  <img alt="Dashboard" src="docs/screenshots/dashboard.png">
 </picture>
 
-## Projekti taust
+## Background
 
-Projekt sai alguse Vali-IT kursuse ühisprojektina, mille tegime tiimiga koos ([magicflute21/testi-platvorm](https://github.com/magicflute21/testi-platvorm)).
-See repo on minu isiklik jätk, kus arendan projekti edasi. Tiimi hilisemad muudatused on siia samuti üle toodud.
+The project started as a team project during the Vali-IT course ([magicflute21/testi-platvorm](https://github.com/magicflute21/testi-platvorm)).
+This repo is my personal continuation where I keep developing the project. Later changes from the team have also been brought over here.
 
-### Minu panus tiimiprojektis
-- Testi loomise vaade ja teenus (`TestService.createTest`)
-- Testi eelvaade (`/tests/:testId`)
-- Töölaud (`Dashboard`)
-- Küsimuste pank (`QuestionService`, `GET /api/question-bank`) – küsimuste muutmine ja kustutamine
-- AI chat testiküsimuste genereerimiseks ning AI küsimuste ülevaatus hinnanguga
+### My contribution to the team project
+- Test creation view and service (`TestService.createTest`)
+- Test preview (`/tests/:testId`)
+- Dashboard (`Dashboard`)
+- Question bank (`QuestionService`, `GET /api/question-bank`) – editing and deleting questions
+- AI chat for generating test questions and review of AI questions with a rating
 
-### Pärast tiimiprojekti lisatud
+### Added after the team project
 
-**Funktsionaalsus:**
-- Kasutajate haldus – muutmine, kustutamine ja taasaktiveerimine + otsing
-- Kompetentside vaate sisu (`GET /api/competences/{id}`)
-- Ühtne filter kõigis vaadetes
-- Andmebaasi skeem töölaual (admin vaates)
-- Külgmenüü avaneb mobiilivaates menüünupust
-- Vaadete stiil ühtlustatud heledas ja tumedas teemas
+**Features:**
+- User management – editing, deleting and reactivating + search
+- Competence view content (`GET /api/competences/{id}`)
+- Unified filter across all views
+- Database schema on the dashboard (admin view)
+- Sidebar opens from a menu button in mobile view
+- View styles unified in light and dark theme
 
-**Testid** (JUnit 5 + Mockito + AssertJ), kirjutatud ärireeglite põhjal, osa TDD-ga:
-- teenused: `QuestionService`, `TestService`, `TestAttemptService`, `ResultService`, `AiQuestionService`, `AiQuestionBankService`, `UserService`
-- kontroller: `TestController` (`@WebMvcTest` + `MockMvc`)
-- plaan ja seis: [`docs/testing/testide-kirjutamise-plaan.md`](docs/testing/testide-kirjutamise-plaan.md)
+**Tests** (JUnit 5 + Mockito + AssertJ), written based on business rules, partly with TDD:
+- services: `QuestionService`, `TestService`, `TestAttemptService`, `ResultService`, `AiQuestionService`, `AiQuestionBankService`, `UserService`
+- controller: `TestController` (`@WebMvcTest` + `MockMvc`)
+- plan and status: [`docs/testing/testide-kirjutamise-plaan.md`](docs/testing/testide-kirjutamise-plaan.md) (in Estonian)
 
-**Turvaparandused**:
-- küsimusi ja teste saavad vaadata, muuta ja kustutada ainult ADMIN ja HALDUR
-- AI küsimuste chat on ainult ADMIN-ile ja HALDUR-ile (nii backendis kui frontendi router'is)
-- testi looja ID võetakse sessioonist, mitte päringust
-- kasutajate haldus: rolli muudab ja kustutab ainult ADMIN, ADMIN ei saa iseennast kustutada ega enda rolli muuta
+**Security fixes**:
+- only ADMIN and HALDUR (manager) can view, edit and delete questions and tests
+- the AI question chat is available only to ADMIN and HALDUR (both in the backend and in the frontend router)
+- the test creator's ID is taken from the session, not from the request
+- user management: only ADMIN can change roles and delete users, ADMIN cannot delete themselves or change their own role
 
-## Eelvaade
+## Preview
 
-**AI küsimuste abiline** – kirjeldad soovitud küsimusi, AI koostab need koos vastusevariantidega
+**AI question assistant** – you describe the questions you want, the AI creates them together with answer options
 
-![AI genereerib küsimused](docs/screenshots/ai-generating-question.png)
+![AI generating questions](docs/screenshots/ai-generating-question.png)
 
-**Küsimuste pank** – AI küsimused ootavad enne kasutamist inimese ülevaatust
+**Question bank** – AI questions wait for human review before they can be used
 
-![AI küsimus küsimuste pangas](docs/screenshots/ai-question-in-bank.png)
+![AI question in the question bank](docs/screenshots/ai-question-in-bank.png)
 
-**Ülevaatus** – haldur hindab küsimust, annab tagasiside ning kinnitab või lükkab tagasi
+**Review** – a manager rates the question, gives feedback and approves or rejects it
 
-![AI küsimuse ülevaatus](docs/screenshots/ai-review-question.png)
+![AI question review](docs/screenshots/ai-review-question.png)
 
-**Testi loomine** – kompetents, tase, läbimise protsent, taimer ja küsimused
+**Creating a test** – competence, level, pass percentage, timer and questions
 
-![Loo uus test](docs/screenshots/new-test.png)
+![Create a new test](docs/screenshots/new-test.png)
 
-**Testi tulemus** – kasutaja näeb kohe punkte, vastatud küsimusi ja kulunud aega
+**Test result** – the user immediately sees the points, answered questions and time spent
 
-![Testi tulemus](docs/screenshots/test-passed.png)
+![Test result](docs/screenshots/test-passed.png)
 
 <details>
-<summary><b>Testi läbimine</b> (3 pilti)</summary>
+<summary><b>Taking a test</b> (3 images)</summary>
 
-**Minu testid** – kasutajale määratud testid
+**My tests** – tests assigned to the user
 
-![Minu testid](docs/screenshots/my-tests.png)
+![My tests](docs/screenshots/my-tests.png)
 
-**Testi alustamine** – kirjeldus, tase ja taimer
+**Starting a test** – description, level and timer
 
-![Testi alustamine](docs/screenshots/start-test.png)
+![Starting a test](docs/screenshots/start-test.png)
 
-**Küsimusele vastamine** – mitme õige vastusega küsimus
+**Answering a question** – a question with multiple correct answers
 
-![Küsimusele vastamine](docs/screenshots/test-question-multiple.png)
+![Answering a question](docs/screenshots/test-question-multiple.png)
 
 </details>
 
-## Tehnoloogiad
+## Technologies
+| Layer | Technology |
+|---|---|
 | Backend | Java 21, Spring Boot 4, Spring Data JPA, MapStruct, Spring AI (Gemini) |
 | Frontend | Vue 3, Vite, Vue Router, Bootstrap 5 |
-| Andmebaas | PostgreSQL (Docker), skeem `testi_platvorm` |
-| Testid | JUnit 5, Mockito, AssertJ |
+| Database | PostgreSQL (Docker), schema `testi_platvorm` |
+| Tests | JUnit 5, Mockito, AssertJ |
 
-## Arendusprotsess
-Esialgse Vali-IT õppeperioodi ajal arendasin projekti pigem ise koodi kirjutades, AI küsimuste genereerimise võimekuse lisamisel ja edaspidi kasutasin juba rohkem AI-assistenti [Claude Code](https://claude.com/claude-code).
-Minu roll oli nõuete ja ärireeglite paikapanek, lahenduste valik ning iga muudatuse ülevaatus ja testimine.
+## Development process
+During the initial Vali-IT study period I developed the project mostly by writing the code myself; when adding the AI question generation feature and afterwards, I used the AI assistant [Claude Code](https://claude.com/claude-code) more.
+My role was defining the requirements and business rules, choosing the solutions, and reviewing and testing every change.
 
-- **Plaan enne koodi** – suuremate muudatuste puhul analüüsisime enne läbi variandid ja valisin sobiva
-- **Testid ärireeglite põhjal** – testjuhtumid tulevad reeglitest, mitte koodist; esimesed testid kirjutasin
-  käsitsi, hiljem panin kirja juhtumid ja vaatasin AI kirjutatud testid üle. Iga test on kontrollitud
-  koodi murdmisega (test peab minema punaseks)
-- **Projekti reeglid AI-le** – koodikonventsioonid ja töökäsud on kirjas failides:
- - [`CLAUDE.md`](CLAUDE.md) – üldine ülevaade, keel ja keskkond
- - [`backend/CLAUDE.md`](backend/CLAUDE.md) – arhitektuur, nimetamise reeglid, õiguste kontroll ja testide kirjutamise reeglid
- - [`frontend/CLAUDE.md`](frontend/CLAUDE.md) – käsud, arhitektuur ja koodistiil
+- **Plan before code** – for larger changes we analysed the options first and I chose the suitable one
+- **Tests based on business rules** – test cases come from the rules, not from the code; I wrote the first tests
+  by hand, later I wrote down the cases and reviewed the tests written by the AI. Every test has been verified
+  by breaking the code (the test must turn red)
+- **Project rules for the AI** – code conventions and commands are written down in these files (in Estonian):
+ - [`CLAUDE.md`](CLAUDE.md) – general overview, language and environment
+ - [`backend/CLAUDE.md`](backend/CLAUDE.md) – architecture, naming rules, access control and rules for writing tests
+ - [`frontend/CLAUDE.md`](frontend/CLAUDE.md) – commands, architecture and code style
  - [`docs/testing/testide-kirjutamise-plaan.md`](docs/testing/testide-kirjutamise-plaan.md)
- - [`.claude/skills/`](.claude/skills) – korduvate tööde juhised (skillid), nt taski ja implementatsiooniplaani loomine; osa tuli kursuse toorikuga
+ - [`.claude/skills/`](.claude/skills) – instructions for recurring tasks (skills), e.g. creating a task and an implementation plan; some came with the course template
 
-## Struktuur
+## Structure
 - backend/              Spring Boot REST API
 - frontend/             Vue 3 + Vite SPA
-- docs/database/        PostgreSQL skeem ja algandmed (1_reset, 2_create, 3_import)
-- docs/                 Muu dokumentatsioon (testide plaan, taskid, mockupid)
-- docker-compose.yml    PostgreSQL koos skeemi ja algandmetega
+- docs/database/        PostgreSQL schema and seed data (1_reset, 2_create, 3_import)
+- docs/                 Other documentation (test plan, tasks, mockups)
+- docker-compose.yml    PostgreSQL with schema and seed data
 
-## Käivitamine
+## Running
 ```bash
-docker compose up -d                 # andmebaas (esimesel korral käivitab docs/database skriptid)
+docker compose up -d                 # database (on first run executes the docs/database scripts)
 cd backend && ./gradlew bootRun      # backend: http://localhost:8080, Swagger: /swagger-ui.html
 cd frontend && npm install && npm run dev   # frontend: http://localhost:8081
-cd backend && ./gradlew test         # testid
+cd backend && ./gradlew test         # tests
+```
