@@ -2,7 +2,7 @@ English · [Eesti keeles](README.et.md)
 
 # SkillScope
 
-A platform for creating and taking tests to assess competences: Spring Boot backend + Vue 3 frontend + PostgreSQL database.
+A competence assessment platform for creating and taking tests. Built with a Spring Boot backend, a Vue 3 frontend and a PostgreSQL database.
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/dashboard-light.png">
@@ -11,61 +11,61 @@ A platform for creating and taking tests to assess competences: Spring Boot back
 
 ## Background
 
-The project started as a team project during the Vali-IT course ([magicflute21/testi-platvorm](https://github.com/magicflute21/testi-platvorm)).
-This repo is my personal continuation where I keep developing the project. Later changes from the team have also been brought over here.
+SkillScope started as a team project at the Vali-IT bootcamp ([magicflute21/testi-platvorm](https://github.com/magicflute21/testi-platvorm)).
+This repository is where I continue developing the project on my own. Later changes from the team have been merged in as well.
 
-### My contribution to the team project
+### My contributions to the team project
 - Test creation view and service (`TestService.createTest`)
 - Test preview (`/tests/:testId`)
 - Dashboard (`Dashboard`)
 - Question bank (`QuestionService`, `GET /api/question-bank`) – editing and deleting questions
-- AI chat for generating test questions and review of AI questions with a rating
+- AI chat for generating test questions, plus a review flow with ratings for AI-generated questions
 
 ### Added after the team project
 
 **Features:**
-- User management – editing, deleting and reactivating + search
-- Competence view content (`GET /api/competences/{id}`)
-- Unified filter across all views
-- Database schema on the dashboard (admin view)
-- Sidebar opens from a menu button in mobile view
-- View styles unified in light and dark theme
+- User management – edit, delete and reactivate users, with search
+- Competence detail view (`GET /api/competences/{id}`)
+- A shared filter used across all views
+- Database schema diagram on the dashboard (admin only)
+- Collapsible sidebar with a menu button on mobile
+- Consistent styling across all views in both light and dark themes
 
-**Tests** (JUnit 5 + Mockito + AssertJ), written based on business rules, partly with TDD:
+**Tests** (JUnit 5 + Mockito + AssertJ), derived from business rules, partly written with TDD:
 - services: `QuestionService`, `TestService`, `TestAttemptService`, `ResultService`, `AiQuestionService`, `AiQuestionBankService`, `UserService`
 - controller: `TestController` (`@WebMvcTest` + `MockMvc`)
-- plan and status: [`docs/testing/testide-kirjutamise-plaan.md`](docs/testing/testide-kirjutamise-plaan.md) (in Estonian)
+- plan and progress: [`docs/testing/testide-kirjutamise-plaan.md`](docs/testing/testide-kirjutamise-plaan.md) (in Estonian)
 
-**Security fixes**:
-- only ADMIN and HALDUR (manager) can view, edit and delete questions and tests
-- the AI question chat is available only to ADMIN and HALDUR (both in the backend and in the frontend router)
-- the test creator's ID is taken from the session, not from the request
-- user management: only ADMIN can change roles and delete users, ADMIN cannot delete themselves or change their own role
+**Security fixes:**
+- only ADMIN and HALDUR (manager) roles can view, edit and delete questions and tests
+- the AI question chat is restricted to ADMIN and HALDUR, enforced both in the backend and in the frontend router
+- the test creator's ID is taken from the session instead of the request body
+- user management: only ADMIN can change roles and delete users, and an ADMIN cannot delete their own account or change their own role
 
-## Preview
+## Screenshots
 
-**AI question assistant** – you describe the questions you want, the AI creates them together with answer options
+**AI question assistant** – describe the questions you need, and the AI drafts them with answer options
 
 ![AI generating questions](docs/screenshots/ai-generating-question.png)
 
-**Question bank** – AI questions wait for human review before they can be used
+**Question bank** – AI-generated questions must be reviewed by a person before they can be used
 
 ![AI question in the question bank](docs/screenshots/ai-question-in-bank.png)
 
-**Review** – a manager rates the question, gives feedback and approves or rejects it
+**Review** – a manager rates the question, leaves feedback, and approves or rejects it
 
 ![AI question review](docs/screenshots/ai-review-question.png)
 
-**Creating a test** – competence, level, pass percentage, timer and questions
+**Creating a test** – competence, level, pass mark, timer and questions
 
 ![Create a new test](docs/screenshots/new-test.png)
 
-**Test result** – the user immediately sees the points, answered questions and time spent
+**Test result** – the user instantly sees their score, answered questions and time taken
 
 ![Test result](docs/screenshots/test-passed.png)
 
 <details>
-<summary><b>Taking a test</b> (3 images)</summary>
+<summary><b>Taking a test</b> (3 screenshots)</summary>
 
 **My tests** – tests assigned to the user
 
@@ -75,46 +75,46 @@ This repo is my personal continuation where I keep developing the project. Later
 
 ![Starting a test](docs/screenshots/start-test.png)
 
-**Answering a question** – a question with multiple correct answers
+**Answering a question** – a multiple-answer question
 
 ![Answering a question](docs/screenshots/test-question-multiple.png)
 
 </details>
 
-## Technologies
+## Tech stack
 | Layer | Technology |
 |---|---|
 | Backend | Java 21, Spring Boot 4, Spring Data JPA, MapStruct, Spring AI (Gemini) |
 | Frontend | Vue 3, Vite, Vue Router, Bootstrap 5 |
 | Database | PostgreSQL (Docker), schema `testi_platvorm` |
-| Tests | JUnit 5, Mockito, AssertJ |
+| Testing | JUnit 5, Mockito, AssertJ |
 
 ## Development process
-During the initial Vali-IT study period I developed the project mostly by writing the code myself; when adding the AI question generation feature and afterwards, I used the AI assistant [Claude Code](https://claude.com/claude-code) more.
-My role was defining the requirements and business rules, choosing the solutions, and reviewing and testing every change.
+During the Vali-IT course I wrote most of the code myself. From the AI question generation feature onwards, I relied more on the AI coding assistant [Claude Code](https://claude.com/claude-code).
+My role was to define the requirements and business rules, choose the approach, and review and test every change.
 
-- **Plan before code** – for larger changes we analysed the options first and I chose the suitable one
-- **Tests based on business rules** – test cases come from the rules, not from the code; I wrote the first tests
-  by hand, later I wrote down the cases and reviewed the tests written by the AI. Every test has been verified
-  by breaking the code (the test must turn red)
-- **Project rules for the AI** – code conventions and commands are written down in these files (in Estonian):
+- **Plan before coding** – for larger changes, we compared the options first and I picked the approach
+- **Tests driven by business rules** – test cases come from the rules, not from the code. I wrote the first tests
+  by hand; later I specified the cases and reviewed the AI-written tests. Every test has been verified
+  by deliberately breaking the code to make sure it fails
+- **Project rules for the AI** – coding conventions and commands are documented in these files (in Estonian):
  - [`CLAUDE.md`](CLAUDE.md) – general overview, language and environment
- - [`backend/CLAUDE.md`](backend/CLAUDE.md) – architecture, naming rules, access control and rules for writing tests
+ - [`backend/CLAUDE.md`](backend/CLAUDE.md) – architecture, naming conventions, access control and testing guidelines
  - [`frontend/CLAUDE.md`](frontend/CLAUDE.md) – commands, architecture and code style
  - [`docs/testing/testide-kirjutamise-plaan.md`](docs/testing/testide-kirjutamise-plaan.md)
- - [`.claude/skills/`](.claude/skills) – instructions for recurring tasks (skills), e.g. creating a task and an implementation plan; some came with the course template
+ - [`.claude/skills/`](.claude/skills) – reusable instructions (skills) for recurring tasks, such as writing a task description or an implementation plan; some came with the course starter template
 
-## Structure
+## Project structure
 - backend/              Spring Boot REST API
 - frontend/             Vue 3 + Vite SPA
 - docs/database/        PostgreSQL schema and seed data (1_reset, 2_create, 3_import)
 - docs/                 Other documentation (test plan, tasks, mockups)
 - docker-compose.yml    PostgreSQL with schema and seed data
 
-## Running
+## Getting started
 ```bash
-docker compose up -d                 # database (on first run executes the docs/database scripts)
+docker compose up -d                 # database (runs the docs/database scripts on first start)
 cd backend && ./gradlew bootRun      # backend: http://localhost:8080, Swagger: /swagger-ui.html
 cd frontend && npm install && npm run dev   # frontend: http://localhost:8081
-cd backend && ./gradlew test         # tests
+cd backend && ./gradlew test         # run tests
 ```
